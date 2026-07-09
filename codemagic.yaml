@@ -1,0 +1,27 @@
+workflows:
+  ios-workflow:
+    name: Unity iOS Build
+
+    environment:
+      xcode: latest
+
+    scripts:
+      - name: Install CocoaPods
+        script: |
+          if [ -f Podfile ]; then
+            pod install
+          fi
+
+      - name: Build iOS
+        script: |
+          xcodebuild \
+            -project Unity-iPhone.xcodeproj \
+            -scheme Unity-iPhone \
+            -configuration Release \
+            -sdk iphoneos \
+            build
+
+    artifacts:
+      - build/**/*.ipa
+      - build/**/*.app
+      - /tmp/xcodebuild_logs/*.log
